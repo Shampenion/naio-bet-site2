@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAIO.BET</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #0B0B0B;
+    color: #fff;
+}
+
+/* фон */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(135deg,#0B0B0B,#0B0B0B 6px,#111 6px,#111 12px);
+    opacity: 0.3;
+    z-index: -1;
+}
+
+/* navbar */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    border-bottom: 1px solid #222;
+}
+
+.nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #D4AF37;
+}
+
+/* контейнер */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* header */
+.header {
+    text-align: center;
+    padding: 80px 0;
+}
+
+.logo {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.gold { color: #D4AF37; }
+
+/* кнопки */
+.btn {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #D4AF37;
+    color: #000;
+}
+
+/* секції */
+section { margin-bottom: 70px; }
+
+.title {
+    color: #D4AF37;
+    margin-bottom: 25px;
+}
+
+/* cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid #222;
+    padding: 25px;
+    background: rgba(255,255,255,0.02);
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-5px);
+}
+
+/* відгуки */
+.review {
+    border-left: 2px solid #D4AF37;
+    padding-left: 15px;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+/* modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #111;
+    padding: 30px;
+    border: 1px solid #D4AF37;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+}
+
+/* footer */
+.footer {
+    text-align: center;
+    padding: 40px;
+    color: #777;
+    border-top: 1px solid #222;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+    <div class="logo">NAIO<span class="gold">.BET</span></div>
+    <div>
+        <a href="#services">Послуги</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contacts">Контакти</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- HEADER -->
+<section class="header">
+    <div class="logo">NAIO<span class="gold">.BET</span></div>
+    <p>Грай. Роби прогнози. Вигравай.</p>
+    <a href="#services" class="btn">Почати</a>
+    <a href="#" class="btn" onclick="openModal()">Реєстрація</a>
+</section>
+
+<!-- БЛОК -->
+<section id="services">
+    <div class="grid">
+        <div class="card"><h3 class="gold">Ігрові сервіси</h3><p>Слоти<br>Рулетка<br>Карти</p></div>
+        <div class="card"><h3 class="gold">Прогнози</h3><p>Спорт<br>Кіберспорт</p></div>
+        <div class="card"><h3 class="gold">Фінанси</h3><p>200 грн<br>1000 грн</p></div>
+        <div class="card"><h3 class="gold">Бонуси</h3><p>+100%<br>5%</p></div>
+        <div class="card"><h3 class="gold">VIP</h3><p>Максимум можливостей</p></div>
+    </div>
+</section>
+
+<!-- ВІДГУКИ -->
+<section id="reviews">
+    <h2 class="title">Відгуки</h2>
+    <div class="review">“Топ сервіс, реально швидко.”</div>
+    <div class="review">“Виглядає дорого, працює стабільно.”</div>
+    <div class="review">“Найкращий дизайн серед конкурентів.”</div>
+    <div class="review">“Все чітко і без лагів.”</div>
+</section>
+
+<!-- КОНТАКТИ -->
+<section id="contacts">
+    <h2 class="title">Контакти</h2>
+    <p>Telegram: @naio_support</p>
+    <p>Email: support@naio.bet</p>
+</section>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">✕</span>
+        <h2>Реєстрація</h2>
+        <p>Функція буде доступна скоро</p>
+    </div>
+</div>
+
+<div class="footer">NAIO.BET © 2026</div>
+
+<script>
+function openModal() {
+    document.getElementById("modal").style.display = "flex";
+}
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
